@@ -303,6 +303,22 @@ class Atendimento:
                 m = novos[falta.indice]
                 ex.abrir("completar", op, ["valor"], replies.resumo_entrada(m.quantidade, m.unidade, m.produto),
                          replies.pergunta_valor("compra", m.produto), movimento_ref=m.id, item=falta.indice)
+        elif op.tipo == TipoOperacao.VENDA and not fiado:
+            for falta in av.itens:
+                if "valor" not in falta.desejaveis:
+                    continue
+                m = novos[falta.indice]
+                if m.valor_total is not None:
+                    continue
+                if any(
+                    p.tipo == "completar"
+                    and "valor" in p.campos_faltando
+                    and chave_produto(m.produto) in chave_produto(p.resumo)
+                    for p in ex.abertas
+                ):
+                    continue
+                ex.abrir("completar", op, ["valor"], replies.resumo_entrada(m.quantidade, m.unidade, m.produto),
+                         replies.pergunta_valor("venda", m.produto), movimento_ref=m.id, item=falta.indice)
 
         if op.tipo == TipoOperacao.VENDA and forma == NAO_INFORMADO and self.p.perguntar_pagamento and novos:
             m = novos[0]

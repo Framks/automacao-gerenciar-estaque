@@ -47,7 +47,7 @@ class LinhaDia:
 
     @property
     def saiu(self) -> Decimal:
-        return self.compras + self.despesas + self.retiradas
+        return self.despesas + self.retiradas
 
     @property
     def saldo(self) -> Decimal:
@@ -97,7 +97,7 @@ class RelatorioCaixa:
 
     @property
     def saiu(self) -> Decimal:
-        return reais(self.compras + self.despesas + self.retiradas)
+        return reais(self.despesas + self.retiradas)
 
     @property
     def saldo(self) -> Decimal:
