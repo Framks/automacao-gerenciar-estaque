@@ -135,7 +135,7 @@ def test_textos_cabem_no_celular():
         dentro = texto.split("```")[1] if "```" in texto else ""
         assert all(len(l) <= LARGURA_MAXIMA for l in dentro.splitlines()), formato
     resumo = rel.texto(r, "resumo")
-    assert "Vendas" in resumo and "R$ 30,00" in resumo and "⚠ 1 compra sem valor" in resumo
+    assert "Vendas" in resumo and "R$ 30,00" in resumo and "Aviso: 1 compra sem valor" in resumo
     assert rel.fala(r).startswith("Nesta semana, você vendeu 30 reais, sendo 7 reais fiado")
     assert "```" not in rel.fala(r)
 
@@ -210,4 +210,4 @@ def test_fechamento_em_lista():
         "Vendido:\n• arroz — 3 kg — R$ 23,00 (Pix, dinheiro)\nTotal vendido: R$ 23,00\n\n"
         "Comprado:\n• arroz — 10 kg — R$ 50,00\n• feijão — 5 kg — sem valor\nTotal comprado: R$ 50,00\n\n"
         "Saldo do caixa: R$ 23,00\n\n"
-        "⚠ 1 compra sem valor")
+        "Aviso: 1 compra sem valor")

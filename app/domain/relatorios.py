@@ -227,11 +227,11 @@ def calcular(periodo: Periodo, movimentos: list[Movimento], lancamentos: list[La
 def _avisos(r: RelatorioCaixa) -> list[str]:
     avisos = []
     if r.compras_sem_valor:
-        avisos.append(f"⚠ {r.compras_sem_valor} compra{'s' if r.compras_sem_valor > 1 else ''} sem valor")
+        avisos.append(f"Aviso: {r.compras_sem_valor} compra{'s' if r.compras_sem_valor > 1 else ''} sem valor")
     if r.vendas_sem_valor:
-        avisos.append(f"⚠ {r.vendas_sem_valor} venda{'s' if r.vendas_sem_valor > 1 else ''} sem valor")
+        avisos.append(f"Aviso: {r.vendas_sem_valor} venda{'s' if r.vendas_sem_valor > 1 else ''} sem valor")
     if r.vendas_sem_custo:
-        avisos.append(f"⚠ {r.vendas_sem_custo} venda{'s' if r.vendas_sem_custo > 1 else ''} sem custo (fora do lucro)")
+        avisos.append(f"Aviso: {r.vendas_sem_custo} venda{'s' if r.vendas_sem_custo > 1 else ''} sem custo (fora do lucro)")
     return avisos
 
 
