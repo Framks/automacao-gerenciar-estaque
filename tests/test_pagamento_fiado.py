@@ -96,6 +96,19 @@ def test_preco_venda_padrao_e_alerta_estoque_baixo():
     assert "Atenção: restam 2 quilos de bolo no estoque." in r2 or "Atenção: restam 2 unidades de bolo no estoque." in r2
 
 
+def test_consulta_valor_total_do_estoque_e_itens_acabando():
+    c = Conversa()
+    c.fala("comprei 10 bolos", compra("bolo", 10, valor_total=20))
+    c.fala("o bolo é 4 reais", {"tipo": "configurar", "campos": {"produto": "bolo", "preco_venda": 4}})
+    c.fala("comprei 2 cafés", compra("café", 2, valor_total=4))
+
+    r_valor = c.fala("qual o valor total do estoque?", {"tipo": "consulta", "assunto": "estoque", "formato": "valor"})
+    assert "24 reais em custo" in r_valor and "40 reais em preço de venda" in r_valor
+
+    r_baixo = c.fala("quais itens estão acabando?", {"tipo": "consulta", "assunto": "estoque", "formato": "baixo"})
+    assert "Itens acabando: café" in r_baixo and "bolo" not in r_baixo
+
+
 def test_venda_sem_meio_usa_o_padrao_sem_falar():
     c = com_estoque(Parametros(pagamento_padrao="dinheiro"))
     r = c.fala("vendi 1 kg de arroz por 6", venda("arroz", 1, valor_total=6))

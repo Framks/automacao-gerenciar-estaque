@@ -710,6 +710,25 @@ class Atendimento:
                 [(NOMES_CATEGORIA.get(c, c), v) for c, v in maiores],
                 NOMES_CATEGORIA.get(categoria) if categoria else None))
             return
+        if op.assunto in (None, "estoque") and op.formato == "valor":
+            chaves = {chave_produto(i.produto) for i in op.itens} if op.itens else set(ex.estoque)
+            alvos = [ex.estoque[k] for k in chaves if k in ex.estoque and ex.estoque[k].quantidade > 0]
+            custo_total = sum((reais(p.quantidade * p.custo_medio) for p in alvos if p.custo_medio is not None), Decimal(0))
+            venda_total = sum((reais(p.quantidade * p.preco_venda) for p in alvos if p.preco_venda is not None), Decimal(0))
+            sem_preco = sum(1 for p in alvos if p.custo_medio is None and p.preco_venda is None)
+            ex.frases.append(replies.valor_estoque(custo_total, venda_total, sem_preco, not ex.estoque))
+            return
+        if op.assunto in (None, "estoque") and op.formato == "baixo":
+            baixos = sorted(
+                [p for p in ex.estoque.values() if p.quantidade <= self.p.estoque_baixo_limite],
+                key=lambda p: (p.quantidade, p.produto),
+            )
+            ex.frases.append(replies.estoque_acabando(
+                [(p.produto, p.quantidade, p.unidade) for p in baixos],
+                self.p.estoque_baixo_limite,
+                not ex.estoque,
+            ))
+            return
         r = inventory.aplicar(para_intencao(op), ex.estoque, texto=ex.texto, msg_id=ex.msg_id, agora=ex.agora)
         ex.frases.append(replies.montar(r))
 
