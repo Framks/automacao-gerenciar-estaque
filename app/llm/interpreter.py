@@ -94,7 +94,7 @@ Tipos de operação:
   "caixa" (como foi o caixa, quanto vendi, fechamento, relatório; "periodo": hoje, ontem, semana, mes,
   mes_passado, "dia:3", "mes:10", "data:2026-11-03"; "formato": resumo, itens ("o que vendi", "o que saiu",
   "o que mais vendeu"), por_dia (o mês
-  dia a dia), grafico, planilha (arquivo); null se não pediu);
+  dia a dia), grafico, planilha (arquivo), pdf; null se não pediu);
   "fiado" (quem me deve, quanto o João deve; "cliente" se citado; "dias" em "há mais de 30 dias").
 - desfazer: "desfazer", "apaga o último", "cancela a última anotação".
 - confirmar: "sim", "isso", "pode anotar", "foi venda" respondendo a uma pendência de confirmação.
