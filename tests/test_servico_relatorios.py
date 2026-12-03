@@ -62,6 +62,13 @@ def test_grafico_com_poucos_dias_manda_a_tabela():
     assert r.anexos == [] and "Poucos dias com movimento" in r.texto
 
 
+def test_fechamento_lista_envia_pdf():
+    r = servico(livro()).montar(PedidoRelatorio("dia:2", "lista"), HOJE)
+    (anexo,) = r.anexos
+    assert (anexo.tipo, anexo.mime, anexo.nome) == ("document", "application/pdf", "caixa_2026-11-02.pdf")
+    assert anexo.conteudo.startswith(b"%PDF-")
+
+
 def mes_com_movimento() -> Conversa:
     c = Conversa(Parametros(confirmacao_ambiguidade=False))
     c.fala("comprei", compra("arroz", 1000, valor_total=3000), agora="2026-10-01 07:00:00")

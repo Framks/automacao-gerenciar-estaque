@@ -50,7 +50,7 @@ from app.domain.units import chave_produto, nome_produto, normalizar_unidade
 
 FORMATO = "%Y-%m-%d %H:%M:%S"
 SUFIXO_DESFAZER = " Se estiver errado, diga: desfazer."
-FORMATOS_RELATORIO = ("lista", "resumo", "itens", "por_dia", "grafico", "planilha")
+FORMATOS_RELATORIO = ("lista", "resumo", "itens", "por_dia", "grafico", "planilha", "pdf")
 
 
 @dataclass

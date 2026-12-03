@@ -312,8 +312,8 @@ def test_fechamento_vai_so_em_texto_como_lista():
     assert mensagens.de("m2")["intencao_json"]["relatorios"] == [{"periodo": "hoje", "formato": "lista"}]
 
     p.processar(audio("m3"))
-    assert wa.anexos == [("document", next(n for t, n in wa.anexos))]
-    assert wa.anexos[0][1].startswith("caixa_") and wa.anexos[0][1].endswith(".csv")
+    assert len(wa.anexos) == 2 and wa.anexos[0][1].endswith(".pdf") and wa.anexos[1][1].endswith(".csv")
+    assert wa.anexos[1][1].startswith("caixa_") and wa.anexos[1][1].endswith(".csv")
     assert mensagens.saidas[-1]["tipo"] == "document"
 
 
