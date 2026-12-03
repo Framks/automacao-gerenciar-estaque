@@ -212,9 +212,13 @@ CONVERSA = (
 )
 CONVERSA_FALA = (
     "Oi! Eu ajudo a controlar seu comércio pelo WhatsApp. "
-    "Eu consigo guardar suas mercadorias no estoque, anotar vendas e gastos, "
-    "fazer as contas do caixa e do fiado, e responder tudo por áudio. "
-    "Para facilitar, use palavras como estoque para guardar, vender para saída, e consultar para ver o saldo. "
+    "Eu guardo seu estoque, anoto vendas e gastos, faço as contas do caixa e do fiado, e respondo tudo por áudio. "
+    "Para facilitar, use palavras simples, por exemplo: "
+    "estoque, 10 pães de queijo a 2 reais cada, para guardar; "
+    "vendi 5 pães de queijo, para saída; "
+    "quanto tem de pão de queijo ou fechamento, para consultar; "
+    "gastei 30 reais de gás ou vendi fiado pro João, para gastos e fiado; "
+    "e desfazer, para apagar o último registro. "
     "Mande um áudio do que deseja anotar."
 )
 CORRIGIR_PRODUTO = "Para trocar o produto, diga: desfazer. E depois fale a anotação de novo."
