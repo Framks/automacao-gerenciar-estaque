@@ -17,15 +17,25 @@ _SAUDACAO = re.compile(
     r"^(oi+|ola+|opa|e ai|bom dia|boa tarde|boa noite|menu|ajuda|comandos|"
     r"o que voce faz|como funciona|como usar)(\s+(tudo bem|pessoal|bot|amigo))?$"
 )
+_ESTOQUE_BAIXO = re.compile(
+    r"^(quais|que|tem|o que).*(acabando|faltando|em falta|pouco estoque).*$"
+)
+_VALOR_ESTOQUE = re.compile(
+    r"^(qual|quanto)\s+(e |o |vale )?(o )?(valor|total)\s+(total\s+)?(do |que eu tenho no )?estoque.*$"
+)
 
 
 def atalho(texto: str | None) -> RespostaLLM | None:
     t = " ".join(re.sub(r"[^\w ]", " ", sem_acento((texto or "").lower())).split())
-    if not t or len(t) > 40:
+    if not t or len(t) > 60:
         return None
     if _SAUDACAO.match(t):
         return RespostaLLM(operacoes=[Operacao(tipo=TipoOperacao.CONVERSA)])
-    if _NAO.search(t) or not _FECHAMENTO.match(t):
+    if _ESTOQUE_BAIXO.match(t):
+        return RespostaLLM(operacoes=[Operacao(tipo=TipoOperacao.CONSULTA, assunto="estoque", formato="baixo")])
+    if _VALOR_ESTOQUE.match(t):
+        return RespostaLLM(operacoes=[Operacao(tipo=TipoOperacao.CONSULTA, assunto="estoque", formato="valor")])
+    if len(t) > 40 or _NAO.search(t) or not _FECHAMENTO.match(t):
         return None
     if "caixa" not in t and "fechamento" not in t:
         return None

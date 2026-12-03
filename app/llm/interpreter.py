@@ -86,7 +86,8 @@ Tipos de operação:
   incluindo "produto" se citado, e "forma_pagamento"/"cliente" ("foi no pix", "essa foi fiado pro João").
   Se for só para apagar a última anotação, use desfazer.
 - consulta: pergunta. "assunto":
-  "estoque" (quanto tem, o que tem; itens com os produtos citados, ou [] para tudo);
+  "estoque" (quanto tem, o que tem; itens com os produtos citados, ou [] para tudo; use "formato": "valor"
+  se perguntar o valor total do estoque em reais, ou "formato": "baixo" se perguntar o que está acabando/em falta);
   "gastos" (quanto gastei; "periodo": "hoje", "semana" ou "mes"; "categoria" se citada);
   "caixa" (como foi o caixa, quanto vendi, fechamento, relatório; "periodo": hoje, ontem, semana, mes,
   mes_passado, "dia:3", "mes:10", "data:2026-11-03"; "formato": resumo, itens ("o que vendi", "o que saiu",

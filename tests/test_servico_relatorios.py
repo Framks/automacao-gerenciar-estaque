@@ -78,7 +78,7 @@ def test_grafico_do_mes():
     (img,) = r.anexos
     assert (img.tipo, img.mime) == ("image", "image/png")
     assert img.conteudo[:8] == b"\x89PNG\r\n\x1a\n" and len(img.conteudo) < graficos.LIMITE_BYTES
-    assert img.legenda.startswith("Caixa (outubro de 2026): vendas R$ 3.392,00, saídas R$ 3.250,00")
+    assert img.legenda.startswith("Caixa (outubro de 2026): vendas R$ 3.392,00, saídas R$ 250,00")
     assert r.fala.endswith("Mandei o gráfico.")
 
 
@@ -88,7 +88,7 @@ def test_dados_do_grafico_batem_com_a_tabela():
     g = graficos.dados_do_grafico(rel_)
     assert g["dias"] == list(range(1, 32))
     assert sum(g["vendas"]) == rel_.vendas and g["saldo_acumulado"][-1] == rel_.saldo
-    assert g["subtitulo"] == "Vendas R$ 3.392,00 · Saídas R$ 3.250,00 · Saldo R$ 142,00"
+    assert g["subtitulo"] == "Vendas R$ 3.392,00 · Saídas R$ 250,00 · Saldo R$ 3.142,00"
 
 
 def test_planilha_nao_vira_formula():

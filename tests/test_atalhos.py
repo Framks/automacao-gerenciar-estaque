@@ -25,3 +25,14 @@ def test_resto_vai_para_a_ia(fala):
 def test_saudacao_e_menu_sem_ia(fala):
     (op,) = atalho(fala).operacoes
     assert op.tipo.value == "conversa"
+
+
+@pytest.mark.parametrize("fala,formato", [
+    ("quais itens estão acabando?", "baixo"),
+    ("tem algum item com pouco estoque?", "baixo"),
+    ("qual o valor total do estoque?", "valor"),
+    ("qual o valor do estoque?", "valor"),
+])
+def test_consultas_estoque_sem_ia(fala, formato):
+    (op,) = atalho(fala).operacoes
+    assert (op.tipo.value, op.assunto, op.formato) == ("consulta", "estoque", formato)

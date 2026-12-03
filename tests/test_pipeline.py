@@ -150,7 +150,7 @@ def test_saudacao_ola_envia_lista_numerada_e_audio_explicativo(ambiente):
     assert "1. *Estoque*" in texto and "2. *Vender*" in texto
     assert para == "5585999990001"
     (_, audio_gerado), = wa.audios
-    assert b"estoque para guardar, vender para sa" in audio_gerado.conteudo
+    assert b"para guardar" in audio_gerado.conteudo and b"para sa" in audio_gerado.conteudo
 
 
 def test_venda_sem_estoque_alerta_com_audio(ambiente):

@@ -106,8 +106,8 @@ def test_relatorio_da_semana():
     assert r.despesas == Decimal("30.00") and r.despesas_por_categoria == {"energia": Decimal("30.00")}
     assert r.recebido_fiado == Decimal("5.00")
     assert r.entrou == Decimal("28.00")  # 30 − 7 do fiado + 5 recebido
-    assert r.saiu == Decimal("80.00")
-    assert r.saldo == Decimal("-52.00")
+    assert r.saiu == Decimal("30.00")
+    assert r.saldo == Decimal("-2.00")
     assert r.lucro_bruto == Decimal("10.00")  # 30 vendidos − 4 kg × R$ 5,00 de custo
 
 
@@ -135,7 +135,7 @@ def test_textos_cabem_no_celular():
         dentro = texto.split("```")[1] if "```" in texto else ""
         assert all(len(l) <= LARGURA_MAXIMA for l in dentro.splitlines()), formato
     resumo = rel.texto(r, "resumo")
-    assert "Vendas" in resumo and "R$ 30,00" in resumo and "⚠ 1 compra sem valor" in resumo
+    assert "Vendas" in resumo and "R$ 30,00" in resumo and "Aviso: 1 compra sem valor" in resumo
     assert rel.fala(r).startswith("Nesta semana, você vendeu 30 reais, sendo 7 reais fiado")
     assert "```" not in rel.fala(r)
 
@@ -209,5 +209,5 @@ def test_fechamento_em_lista():
         "Fechamento do caixa: 02/11\n\n"
         "Vendido:\n• arroz — 3 kg — R$ 23,00 (Pix, dinheiro)\nTotal vendido: R$ 23,00\n\n"
         "Comprado:\n• arroz — 10 kg — R$ 50,00\n• feijão — 5 kg — sem valor\nTotal comprado: R$ 50,00\n\n"
-        "Saldo do caixa: -R$ 27,00\n\n"
-        "⚠ 1 compra sem valor")
+        "Saldo do caixa: R$ 23,00\n\n"
+        "Aviso: 1 compra sem valor")

@@ -212,9 +212,13 @@ CONVERSA = (
 )
 CONVERSA_FALA = (
     "Oi! Eu ajudo a controlar seu comércio pelo WhatsApp. "
-    "Eu consigo guardar suas mercadorias no estoque, anotar vendas e gastos, "
-    "fazer as contas do caixa e do fiado, e responder tudo por áudio. "
-    "Para facilitar, use palavras como estoque para guardar, vender para saída, e consultar para ver o saldo. "
+    "Eu guardo seu estoque, anoto vendas e gastos, faço as contas do caixa e do fiado, e respondo tudo por áudio. "
+    "Para facilitar, use palavras simples, por exemplo: "
+    "estoque, 10 pães de queijo a 2 reais cada, para guardar; "
+    "vendi 5 pães de queijo, para saída; "
+    "quanto tem de pão de queijo ou fechamento, para consultar; "
+    "gastei 30 reais de gás ou vendi fiado pro João, para gastos e fiado; "
+    "e desfazer, para apagar o último registro. "
     "Mande um áudio do que deseja anotar."
 )
 CORRIGIR_PRODUTO = "Para trocar o produto, diga: desfazer. E depois fale a anotação de novo."
@@ -252,6 +256,35 @@ def alerta_estoque_baixo(produto: str, depois: Decimal, unidade: str) -> str:
 
 def preco_venda_definido(produto: str, valor: Decimal, unidade: str) -> str:
     return f"Certo! Preço de venda de {produto} definido em {preco_unitario(valor, unidade)}."
+
+
+def valor_estoque(custo_total: Decimal, venda_total: Decimal, sem_preco: int, vazio: bool) -> str:
+    if vazio:
+        return "Seu estoque ainda está vazio."
+    partes = []
+    if custo_total > 0:
+        partes.append(f"{fmt_reais(custo_total)} em custo")
+    if venda_total > 0:
+        partes.append(f"{fmt_reais(venda_total)} em preço de venda")
+    if not partes:
+        return "Seus produtos ainda estão sem valor anotado."
+    frase = "Seu estoque soma " + " e ".join(partes) + "."
+    if sem_preco > 0:
+        frase += f" ({sem_preco} {'item' if sem_preco == 1 else 'itens'} sem valor)."
+    return frase
+
+
+def estoque_acabando(itens: list[tuple[str, Decimal, str]], limite: Decimal, vazio: bool) -> str:
+    if vazio:
+        return "Seu estoque ainda está vazio."
+    if not itens:
+        return f"Nenhum item está acabando (todos têm mais de {fmt_num(limite)})."
+    partes = [f"{nome} ({_qtd(q, un)})" for nome, q, un in itens[:MAX_ITENS_CONSULTA]]
+    frase = "Itens acabando: " + _juntar(partes)
+    resto = len(itens) - MAX_ITENS_CONSULTA
+    if resto > 0:
+        frase += f", e mais {resto} itens"
+    return frase + "."
 
 
 def pergunta_pagamento(formas) -> str:
