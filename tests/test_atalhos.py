@@ -36,3 +36,14 @@ def test_saudacao_e_menu_sem_ia(fala):
 def test_consultas_estoque_sem_ia(fala, formato):
     (op,) = atalho(fala).operacoes
     assert (op.tipo.value, op.assunto, op.formato) == ("consulta", "estoque", formato)
+
+
+@pytest.mark.parametrize("fala,produto", [
+    ("tem manga no estoque?", "manga"),
+    ("tem arroz?", "arroz"),
+    ("você tem café?", "cafe"),
+])
+def test_tem_produto_sem_ia(fala, produto):
+    (op,) = atalho(fala).operacoes
+    assert (op.tipo.value, op.assunto) == ("consulta", "estoque")
+    assert [i.produto for i in op.itens] == [produto]

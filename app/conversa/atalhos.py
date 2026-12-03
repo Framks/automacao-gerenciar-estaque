@@ -6,6 +6,7 @@ Conservador de propósito: só falas curtas, e nada que fale de horário, de env
 
 import re
 
+from app.domain.models import Item
 from app.domain.operacoes import Operacao, RespostaLLM, TipoOperacao
 from app.domain.units import sem_acento
 
@@ -23,6 +24,10 @@ _ESTOQUE_BAIXO = re.compile(
 _VALOR_ESTOQUE = re.compile(
     r"^(qual|quanto)\s+(e |o |vale )?(o )?(valor|total)\s+(total\s+)?(do |que eu tenho no )?estoque.*$"
 )
+_TEM_PRODUTO = re.compile(
+    r"^(?:(?:voce|vc)\s+)?tem\s+(.+?)(?:\s+(?:no\s+estoque|em\s+estoque|ai))?$"
+)
+_IGNORAR_PRODUTO = re.compile(r"^(o que|que|algum|alguma|algo|tudo|nada|estoque|itens|produtos|gastei|vendi|comprei)\b")
 
 
 def atalho(texto: str | None) -> RespostaLLM | None:
@@ -35,6 +40,11 @@ def atalho(texto: str | None) -> RespostaLLM | None:
         return RespostaLLM(operacoes=[Operacao(tipo=TipoOperacao.CONSULTA, assunto="estoque", formato="baixo")])
     if _VALOR_ESTOQUE.match(t):
         return RespostaLLM(operacoes=[Operacao(tipo=TipoOperacao.CONSULTA, assunto="estoque", formato="valor")])
+    m = _TEM_PRODUTO.match(t)
+    if m:
+        prod = m.group(1).strip()
+        if prod and not _IGNORAR_PRODUTO.match(prod) and " e " not in prod and "," not in prod:
+            return RespostaLLM(operacoes=[Operacao(tipo=TipoOperacao.CONSULTA, assunto="estoque", itens=[Item(produto=prod)])])
     if len(t) > 40 or _NAO.search(t) or not _FECHAMENTO.match(t):
         return None
     if "caixa" not in t and "fechamento" not in t:

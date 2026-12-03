@@ -86,8 +86,10 @@ Tipos de operação:
   incluindo "produto" se citado, e "forma_pagamento"/"cliente" ("foi no pix", "essa foi fiado pro João").
   Se for só para apagar a última anotação, use desfazer.
 - consulta: pergunta. "assunto":
-  "estoque" (quanto tem, o que tem; itens com os produtos citados, ou [] para tudo; use "formato": "valor"
-  se perguntar o valor total do estoque em reais, ou "formato": "baixo" se perguntar o que está acabando/em falta);
+  "estoque" (quanto tem, o que tem; se perguntou por um produto específico como "tem manga?", SEMPRE coloque
+  o produto em "itens" mesmo que não esteja no catálogo; use "itens": [] só quando pedir o estoque todo;
+  use "formato": "valor" se perguntar o valor total do estoque em reais, ou "formato": "baixo" se perguntar
+  o que está acabando/em falta);
   "gastos" (quanto gastei; "periodo": "hoje", "semana" ou "mes"; "categoria" se citada);
   "caixa" (como foi o caixa, quanto vendi, fechamento, relatório; "periodo": hoje, ontem, semana, mes,
   mes_passado, "dia:3", "mes:10", "data:2026-11-03"; "formato": resumo, itens ("o que vendi", "o que saiu",
@@ -152,7 +154,9 @@ Exemplos (contexto resumido):
    Fala: "cada ponto de queijo é R$ 2"
    {"operacoes":[{"tipo":"completar","pendencia_id":9,"campos":{"valor_unitario":2},"confianca":0.95}]}
 15. Fala: "vendi 2 copos de café a 1,50 cada e 4 bolos a 4 reais cada, o cliente me deu 30 reais"
-   {"operacoes":[{"tipo":"venda","itens":[{"produto":"copo de café","quantidade":2,"unidade":"un","valor_unitario":1.5,"valor_total":null},{"produto":"bolo","quantidade":4,"unidade":"un","valor_unitario":4,"valor_total":null}],"valor_recebido":30,"confianca":0.95}]}"""
+   {"operacoes":[{"tipo":"venda","itens":[{"produto":"copo de café","quantidade":2,"unidade":"un","valor_unitario":1.5,"valor_total":null},{"produto":"bolo","quantidade":4,"unidade":"un","valor_unitario":4,"valor_total":null}],"valor_recebido":30,"confianca":0.95}]}
+16. Fala: "tem manga no estoque?"
+   {"operacoes":[{"tipo":"consulta","assunto":"estoque","itens":[{"produto":"manga"}],"confianca":0.95}]}"""
 
 
 @dataclass
